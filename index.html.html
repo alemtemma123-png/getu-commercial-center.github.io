@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getu Commercial Center — Addis Ababa's Original All-in-One Destination</title>
+<meta name="description" content="Getu Commercial Center: one of Addis Ababa's pioneering multi-floor commercial centers. Fashion, electronics, beauty, banking, dining and offices — all under one roof.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --espresso:#14110D;
+    --panel:#1F1B16;
+    --panel-light:#2A2419;
+    --brass:#C89B3C;
+    --brass-soft:#9C7A35;
+    --ivory:#F5EFE3;
+    --bronze:#8A7355;
+    --line: rgba(245,239,227,0.12);
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--espresso);
+    color:var(--ivory);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    line-height:1.1;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.04em;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  section{ position:relative; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ---------- Nav ---------- */
+  header.site-nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 32px;
+    background:linear-gradient(to bottom, rgba(20,17,13,0.92), rgba(20,17,13,0));
+    backdrop-filter:blur(6px);
+  }
+
+  .brand{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+  .brand span{ color:var(--brass); }
+
+  nav.site-nav-links{
+    display:flex;
+    gap:32px;
+    font-size:14px;
+    font-weight:500;
+  }
+
+  nav.site-nav-links a{
+    opacity:0.78;
+    transition:opacity 0.25s ease, color 0.25s ease;
+  }
+  nav.site-nav-links a:hover{ opacity:1; color:var(--brass); }
+
+  .nav-cta{
+    border:1px solid var(--brass);
+    color:var(--brass) !important;
+    padding:9px 18px;
+    border-radius:2px;
+    font-size:13px;
+    letter-spacing:0.03em;
+  }
+  .nav-cta:hover{ background:var(--brass); color:var(--espresso) !important; }
+
+  .nav-toggle{ display:none; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:120px;
+    padding-bottom:80px;
+    background:
+      radial-gradient(ellipse 700px 500px at 85% 15%, rgba(200,155,60,0.14), transparent 60%),
+      linear-gradient(180deg, var(--espresso) 0%, #0E0C09 100%);
+  }
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.7fr;
+    gap:64px;
+    align-items:center;
+  }
+
+  .eyebrow{
+    font-size:12px;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:28px; height:1px;
+    background:var(--brass);
+    display:inline-block;
+  }
+
+  h1.hero-title{
+    font-size:clamp(40px, 5.6vw, 68px);
+    margin-bottom:24px;
+  }
+  h1.hero-title .accent{ color:var(--brass); font-style:italic; }
+
+  .hero-sub{
+    font-size:18px;
+    color:rgba(245,239,227,0.72);
+    max-width:480px;
+    margin-bottom:36px;
+  }
+
+  .cta-row{ display:flex; gap:16px; flex-wrap:wrap; }
+
+  .btn{
+    display:inline-block;
+    padding:15px 28px;
+    font-size:14px;
+    font-weight:500;
+    letter-spacing:0.02em;
+    border-radius:2px;
+    transition:all 0.25s ease;
+  }
+  .btn-primary{
+    background:var(--brass);
+    color:var(--espresso);
+  }
+  .btn-primary:hover{
+    background:var(--ivory);
+    transform:translateY(-2px);
+  }
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--ivory);
+  }
+  .btn-ghost:hover{
+    border-color:var(--brass);
+    color:var(--brass);
+  }
+
+  /* Building glyph — signature visual made of pure CSS, no stock photography */
+  .building-glyph{
+    position:relative;
+    height:480px;
+  }
+  .glyph-tower{
+    position:absolute;
+    bottom:0; left:50%;
+    transform:translateX(-50%);
+    width:220px;
+    height:440px;
+    background:linear-gradient(180deg, var(--panel-light), var(--panel));
+    border:1px solid var(--line);
+  }
+  .glyph-floor{
+    position:absolute;
+    left:0; right:0;
+    height:1px;
+    background:var(--line);
+  }
+  .glyph-window{
+    position:absolute;
+    width:14px; height:20px;
+    background:rgba(200,155,60,0.55);
+    box-shadow:0 0 10px rgba(200,155,60,0.5);
+  }
+  .glyph-window.dim{ background:rgba(245,239,227,0.08); box-shadow:none; }
+
+  /* ---------- Trust bar ---------- */
+  .trust-bar{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--panel);
+  }
+  .trust-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    text-align:center;
+  }
+  .trust-item{
+    padding:36px 16px;
+    border-right:1px solid var(--line);
+  }
+  .trust-item:last-child{ border-right:none; }
+  .trust-num{
+    font-size:30px;
+    color:var(--brass);
+    margin-bottom:6px;
+  }
+  .trust-label{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:rgba(245,239,227,0.6);
+  }
+
+  /* ---------- Section heading ---------- */
+  .section-pad{ padding:120px 0; }
+  .section-head{
+    max-width:620px;
+    margin-bottom:64px;
+  }
+  .section-head .eyebrow{ margin-bottom:18px; }
+  .section-head h2{ font-size:clamp(30px, 3.6vw, 44px); margin-bottom:18px; }
+  .section-head p{ color:rgba(245,239,227,0.65); font-size:16px; }
+
+  /* ---------- Directory (signature element) ---------- */
+  .directory{ background:#0E0C09; }
+  .directory-board{
+    border:1px solid var(--line);
+    background:var(--panel);
+  }
+  .directory-row{
+    display:grid;
+    grid-template-columns:90px 1fr 1.4fr;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+    padding:26px 32px;
+    transition:background 0.3s ease;
+  }
+  .directory-row:last-child{ border-bottom:none; }
+  .directory-row:hover{ background:var(--panel-light); }
+
+  .directory-floor{
+    font-size:13px;
+    color:var(--brass);
+  }
+  .directory-floor .num{
+    font-size:26px;
+    color:var(--ivory);
+    display:block;
+  }
+  .directory-name{
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    font-weight:500;
+  }
+  .directory-tags{
+    font-size:13px;
+    color:rgba(245,239,227,0.6);
+  }
+
+  @media (max-width:720px){
+    .directory-row{
+      grid-template-columns:1fr;
+      gap:8px;
+      padding:22px 20px;
+    }
+  }
+
+  /* ---------- Why cards ---------- */
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .why-card{
+    background:var(--espresso);
+    padding:40px 32px;
+  }
+  .why-num{
+    font-size:13px;
+    color:var(--brass);
+    margin-bottom:24px;
+    display:block;
+  }
+  .why-card h3{ font-size:21px; margin-bottom:12px; }
+  .why-card p{ font-size:14.5px; color:rgba(245,239,227,0.62); }
+
+  /* ---------- Testimonials ---------- */
+  .testimonial-strip{
+    background:var(--panel);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .testimonial-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+  }
+  .t-card{
+    background:var(--panel);
+    padding:36px 30px;
+  }
+  .t-stars{ color:var(--brass); margin-bottom:18px; font-size:14px; letter-spacing:2px; }
+  .t-quote{
+    font-family:'Fraunces', serif;
+    font-size:18px;
+    font-style:italic;
+    margin-bottom:20px;
+    color:var(--ivory);
+  }
+  .t-source{ font-size:12.5px; color:rgba(245,239,227,0.55); }
+
+  /* ---------- Location ---------- */
+  .location-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  .loc-row{
+    display:flex;
+    justify-content:space-between;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .loc-row span:first-child{ color:rgba(245,239,227,0.55); }
+  .map-frame{
+    border:1px solid var(--line);
+    aspect-ratio:1/1;
+    overflow:hidden;
+  }
+  .map-frame iframe{ width:100%; height:100%; border:0; filter:grayscale(0.3) brightness(0.85); }
+
+  /* ---------- Final CTA ---------- */
+  .final-cta{
+    background:linear-gradient(135deg, var(--panel), var(--espresso));
+    padding:140px 0;
+    text-align:center;
+    border-top:1px solid var(--line);
+  }
+  .final-cta h2{
+    font-size:clamp(32px, 4.4vw, 52px);
+    max-width:740px;
+    margin:0 auto 22px;
+  }
+  .final-cta p{
+    color:rgba(245,239,227,0.65);
+    max-width:520px;
+    margin:0 auto 40px;
+  }
+
+  form.inquiry{
+    max-width:480px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  form.inquiry input, form.inquiry select{
+    background:var(--panel);
+    border:1px solid var(--line);
+    color:var(--ivory);
+    padding:14px 16px;
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+    border-radius:2px;
+  }
+  form.inquiry input::placeholder{ color:rgba(245,239,227,0.4); }
+  form.inquiry input:focus, form.inquiry select:focus{
+    outline:2px solid var(--brass);
+    outline-offset:1px;
+  }
+  form.inquiry button{
+    margin-top:6px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:60px 0 40px;
+    border-top:1px solid var(--line);
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:32px;
+    margin-bottom:40px;
+  }
+  .footer-links{ display:flex; gap:28px; font-size:14px; }
+  .footer-links a{ opacity:0.7; }
+  .footer-links a:hover{ opacity:1; color:var(--brass); }
+  .footer-bottom{
+    font-size:12.5px;
+    color:rgba(245,239,227,0.45);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width:880px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .building-glyph{ display:none; }
+    .trust-grid{ grid-template-columns:repeat(2,1fr); }
+    .trust-item:nth-child(2){ border-right:none; }
+    .why-grid, .testimonial-grid{ grid-template-columns:1fr; }
+    .location-grid{ grid-template-columns:1fr; }
+    nav.site-nav-links{ display:none; }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <a href="#" class="brand">GETU <span>COMMERCIAL CENTER</span></a>
+  <nav class="site-nav-links">
+    <a href="#directory">Directory</a>
+    <a href="#why">Why Getu</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#location">Location</a>
+  </nav>
+  <a href="#lease" class="nav-cta">Lease a Space</a>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <div class="eyebrow">Addis Ababa · Bole Road</div>
+      <h1 class="hero-title">A pioneer of<br><span class="accent">Addis Ababa's</span><br>commercial life.</h1>
+      <p class="hero-sub">Four floors. One destination. Fashion, electronics, beauty, banking, dining, and office space — all under a single roof, in one of the city's most established commercial centers.</p>
+      <div class="cta-row">
+        <a href="#directory" class="btn btn-primary">Explore the Center</a>
+        <a href="#lease" class="btn btn-ghost">Become a Tenant</a>
+      </div>
+    </div>
+    <div class="building-glyph reveal" id="glyph"></div>
+  </div>
+</section>
+
+<section class="trust-bar">
+  <div class="wrap trust-grid">
+    <div class="trust-item">
+      <div class="trust-num mono">4</div>
+      <div class="trust-label">Floors of Business</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num mono">40+</div>
+      <div class="trust-label">Shops &amp; Services</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num mono">7AM–9PM</div>
+      <div class="trust-label">Daily, Late Hours</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num mono">Bole</div>
+      <div class="trust-label">Central Location</div>
+    </div>
+  </div>
+</section>
+
+<section class="directory section-pad" id="directory">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Directory</div>
+      <h2>Everything you need, floor by floor.</h2>
+      <p>Visitors consistently say the same thing: you can find almost anything here. Here's exactly where to look.</p>
+    </div>
+
+    <div class="directory-board reveal">
+      <div class="directory-row">
+        <div class="directory-floor mono">FLOOR<span class="num">01</span></div>
+        <div class="directory-name">Fashion &amp; Footwear</div>
+        <div class="directory-tags">Boutiques · Designer shoes · Tailored suits</div>
+      </div>
+      <div class="directory-row">
+        <div class="directory-floor mono">FLOOR<span class="num">02</span></div>
+        <div class="directory-name">Electronics &amp; Cosmetics</div>
+        <div class="directory-tags">Devices · Beauty counters · Barber &amp; salon</div>
+      </div>
+      <div class="directory-row">
+        <div class="directory-floor mono">FLOOR<span class="num">03</span></div>
+        <div class="directory-name">Banking &amp; Professional Services</div>
+        <div class="directory-tags">On-site banking · Consulting · Office suites</div>
+      </div>
+      <div class="directory-row">
+        <div class="directory-floor mono">FLOOR<span class="num">04</span></div>
+        <div class="directory-name">Dining &amp; Leisure</div>
+        <div class="directory-tags">Cafés · Restaurants · Lounge seating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Why Getu</div>
+      <h2>Built on reputation, not promises.</h2>
+    </div>
+
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <span class="why-num mono">01</span>
+        <h3>An established name</h3>
+        <p>One of the original multi-floor commercial centers in Addis Ababa — long before "all-in-one" became a trend.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-num mono">02</span>
+        <h3>Genuinely all-in-one</h3>
+        <p>Shoppers regularly note that whatever they're looking for, they find it here — clothing, electronics, beauty, and more.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-num mono">03</span>
+        <h3>Clean, bright, modern</h3>
+        <p>A well-kept, contemporary interior that stays open into the evening, every day of the week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial-strip section-pad" id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">In Their Words</div>
+      <h2>What visitors say.</h2>
+    </div>
+
+    <div class="testimonial-grid reveal">
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"You can literally find anything in here — and it's never overcrowded."</p>
+        <div class="t-source mono">— Google Review, Local Guide</div>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"A nice place to get multiple services in one place — boutiques, banking, beauty, all of it."</p>
+        <div class="t-source mono">— Google Review, Local Guide</div>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Clean and bright interior. The shops stay open late into the night."</p>
+        <div class="t-source mono">— Google Review, Local Guide</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="location">
+  <div class="wrap location-grid">
+    <div class="reveal">
+      <div class="eyebrow">Visit Us</div>
+      <h2 style="font-size:clamp(28px,3.2vw,38px); margin-bottom:30px;">Find us on Bole Road.</h2>
+      <div class="loc-row"><span>Address</span><span>Bole Road, Addis Ababa, Ethiopia</span></div>
+      <div class="loc-row"><span>Hours</span><span>Daily, 7:00 AM – 9:00 PM</span></div>
+      <div class="loc-row"><span>Parking</span><span>On-site paid parking available</span></div>
+      <div class="loc-row"><span>Banking</span><span>On-site &amp; adjacent ATM access</span></div>
+    </div>
+    <div class="map-frame reveal">
+      <iframe loading="lazy" src="https://www.google.com/maps?q=Getu%20Commercial%20Center%20Addis%20Ababa&output=embed" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="lease">
+  <div class="wrap">
+    <h2 class="reveal">Bring your business to the heart of Addis Ababa.</h2>
+    <p class="reveal">A small number of spaces become available each year across our four floors. Tell us what you're looking for.</p>
+    <form class="inquiry reveal" onsubmit="event.preventDefault(); this.reset(); alert('Thank you — we will be in touch shortly.');">
+      <input type="text" placeholder="Full name" required>
+      <input type="tel" placeholder="Phone number" required>
+      <select required>
+        <option value="" disabled selected>What are you interested in?</option>
+        <option>Retail space</option>
+        <option>Office space</option>
+        <option>General visit / shopping</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="brand">GETU <span>COMMERCIAL CENTER</span></div>
+      <div class="footer-links">
+        <a href="#directory">Directory</a>
+        <a href="#why">Why Getu</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#lease">Leasing</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Getu Commercial Center, Addis Ababa.</span>
+      <span>Bole Road, Addis Ababa, Ethiopia</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Build the hero glyph: a procedurally generated facade of windows
+  const glyph = document.getElementById('glyph');
+  if(glyph){
+    const tower = document.createElement('div');
+    tower.className = 'glyph-tower';
+    glyph.appendChild(tower);
+
+    const floors = 8, cols = 5;
+    for(let f = 0; f < floors; f++){
+      const line = document.createElement('div');
+      line.className = 'glyph-floor';
+      line.style.top = (f * (440/floors)) + 'px';
+      tower.appendChild(line);
+
+      for(let c = 0; c < cols; c++){
+        const win = document.createElement('div');
+        const lit = Math.random() > 0.45;
+        win.className = 'glyph-window' + (lit ? '' : ' dim');
+        win.style.left = (16 + c * 38) + 'px';
+        win.style.top = (f * (440/floors) + 14) + 'px';
+        tower.appendChild(win);
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
